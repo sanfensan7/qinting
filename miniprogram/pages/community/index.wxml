@@ -1,0 +1,67 @@
+<!--pages/community/index.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 返回
+    </navigator>
+    <view class="title-large">帮搭社区</view>
+  </view>
+
+  <view class="tab-bar-container">
+    <view class="ios-segmented-control">
+      <view class="segment-item {{currentTab === 'help' ? 'active' : ''}}" bindtap="switchTab" data-tab="help">
+        <text>互帮互助</text>
+      </view>
+      <view class="segment-item {{currentTab === 'chat' ? 'active' : ''}}" bindtap="switchTab" data-tab="chat">
+        <text>碎碎念</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="post-list">
+    <block wx:for="{{posts}}" wx:key="id">
+      <view class="ios-card post-card">
+        <view class="card-content">
+          <view class="post-header">
+            <view class="author-info">
+              <view class="avatar-placeholder">{{item.authorName[0]}}</view>
+              <view class="author-meta">
+                <text class="author-name">{{item.authorName}}</text>
+                <text class="post-time">{{item.timeDisplay}}</text>
+              </view>
+            </view>
+            <view class="role-tag {{item.role === 'parent' ? 'tag-parent' : 'tag-child'}}">
+              {{item.role === 'parent' ? '家长' : '同学'}}
+            </view>
+          </view>
+          
+          <view class="post-content">{{item.content}}</view>
+          
+          <view class="post-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">#{{tag}}</text>
+          </view>
+
+          <view class="post-footer">
+            <view class="action-item">
+              <text class="icon">❤️</text> {{item.likes}}
+            </view>
+            <view class="action-item">
+              <text class="icon">💬</text> {{item.comments}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <view class="empty-tip" wx:if="{{posts.length === 0}}">
+      <text>暂时还没有内容哦~</text>
+    </view>
+    
+    <!-- 底部占位，防止被FAB遮挡 -->
+    <view style="height: 160rpx;"></view>
+  </scroll-view>
+
+  <view class="fab-btn" bindtap="onPost">
+    <text class="fab-icon">➕</text>
+  </view>
+</view>

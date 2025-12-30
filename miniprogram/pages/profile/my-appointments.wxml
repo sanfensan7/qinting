@@ -1,0 +1,40 @@
+<!--pages/profile/my-appointments.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <view style="height: 88rpx; display: flex; align-items: center;">
+      <navigator open-type="navigateBack" class="nav-back-btn" style="margin-bottom: 0;">
+        <text class="back-arrow">‹</text> 返回
+      </navigator>
+    </view>
+    <view class="title-large">我的预约</view>
+  </view>
+
+  <scroll-view scroll-y class="list-container">
+    <block wx:for="{{appointments}}" wx:key="id">
+      <view class="ios-card appointment-item">
+        <view class="card-content">
+          <view class="appt-header">
+            <text class="doctor-name">{{item.doctorName}}</text>
+            <text class="appt-status {{item.status === 'upcoming' ? 'status-blue' : 'status-gray'}}">
+              {{item.status === 'upcoming' ? '待咨询' : '已完成'}}
+            </text>
+          </view>
+          <view class="appt-info">
+            <view class="info-row">
+              <text class="label">时间：</text>
+              <text class="value">{{item.timeDisplay}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">类型：</text>
+              <text class="value">{{item.type}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-tip" wx:if="{{appointments.length === 0}}">
+      <text>还没有预约记录哦~</text>
+    </view>
+  </scroll-view>
+</view>

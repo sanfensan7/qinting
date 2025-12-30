@@ -1,0 +1,134 @@
+/* pages/index/index.wxss */
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 44rpx - env(safe-area-inset-top));
+  padding: 40rpx;
+  background: linear-gradient(180deg, #F2F2F7 0%, #FFFFFF 100%);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: 100rpx; /* Visual balance */
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80rpx;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.logo-area {
+  width: 200rpx;
+  height: 200rpx;
+  background: #fff;
+  border-radius: 48rpx;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 40rpx;
+  transform: rotate(-5deg);
+  transition: transform 0.3s ease;
+}
+
+.logo-area:active {
+  transform: rotate(0deg) scale(0.95);
+}
+
+.logo-placeholder {
+  font-size: 100rpx;
+}
+
+.title-large {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+  background: linear-gradient(45deg, #000, #333);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 32rpx;
+  color: var(--ios-gray);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.login-card {
+  width: 100%;
+  padding: 20rpx 0;
+  background-color: transparent;
+  box-shadow: none;
+  animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.role-btn {
+  width: 100%;
+  margin-bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 40rpx;
+  background-color: #fff;
+  color: #000;
+  font-weight: 600;
+  height: 120rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+.role-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  background-color: #F2F2F7;
+}
+
+.role-btn .icon {
+  margin-right: 24rpx;
+  font-size: 48rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: #F2F2F7;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parent-btn {
+  color: #000;
+}
+
+.child-btn {
+  color: #000;
+}
+
+.footer {
+  margin-top: auto;
+  padding-bottom: 60rpx;
+  opacity: 0.6;
+  animation: fadeIn 1s ease-out 0.5s backwards;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

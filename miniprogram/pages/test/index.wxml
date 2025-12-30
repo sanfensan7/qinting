@@ -1,0 +1,29 @@
+<!--pages/test/index.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 返回
+    </navigator>
+    <view class="title-large">趣味测试</view>
+    <view class="title-sub">探索未知的自己</view>
+  </view>
+
+  <view class="test-list">
+    <block wx:for="{{tests}}" wx:key="id">
+      <view class="ios-card test-card" bindtap="onStartTest" data-id="{{item.id}}">
+        <view class="card-content">
+          <view class="test-main">
+            <view class="test-title">{{item.title}}</view>
+            <view class="test-desc">{{item.desc}}</view>
+            <view class="test-meta">
+              <text class="count">{{item.count}}人已测</text>
+              <text class="price-tag" wx:if="{{item.price > 0}}">¥{{item.price}}</text>
+              <text class="price-tag free" wx:else>免费</text>
+            </view>
+          </view>
+          <view class="arrow">></view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,67 @@
+<!--pages/profile/index.wxml-->
+<view class="container">
+  <view class="ios-nav-header" style="padding-bottom: 0;">
+    <view style="height: 88rpx; display: flex; align-items: center;">
+      <view class="nav-back-btn" bindtap="onBack" style="margin-bottom: 0;">
+        <text class="back-arrow">‹</text> 返回
+      </view>
+    </view>
+  </view>
+  
+  <view class="profile-header">
+    <navigator url="/pages/profile/edit" class="user-info-link" hover-class="none">
+      <view class="avatar-area">
+        <view class="avatar">{{userInfo.name[0]}}</view>
+      </view>
+      <view class="user-info">
+        <view class="username-row">
+          <view class="username">{{userInfo.name}}</view>
+          <view class="edit-icon">✎</view>
+        </view>
+        <view class="role-badge">{{userInfo.role === 'parent' ? '家长' : '同学'}}</view>
+      </view>
+    </navigator>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-item">
+      <view class="stat-num">{{moodCount}}</view>
+      <view class="stat-label">心情记录</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{postCount}}</view>
+      <view class="stat-label">社区帖子</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">0</view>
+      <view class="stat-label">咨询次数</view>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="ios-card">
+      <navigator url="/pages/profile/my-moods" class="ios-cell">
+        <text class="cell-title">我的心情日记</text>
+        <text class="cell-arrow">></text>
+      </navigator>
+      <navigator url="/pages/profile/my-tests" class="ios-cell">
+        <text class="cell-title">我的测试报告</text>
+        <text class="cell-arrow">></text>
+      </navigator>
+      <navigator url="/pages/profile/my-appointments" class="ios-cell">
+        <text class="cell-title">我的预约</text>
+        <text class="cell-arrow">></text>
+      </navigator>
+    </view>
+
+    <view class="ios-card">
+      <view class="ios-cell">
+        <text class="cell-title">关于亲听</text>
+        <text class="cell-arrow">></text>
+      </view>
+      <view class="ios-cell" bindtap="onLogout">
+        <text class="cell-title" style="color: var(--ios-red);">退出登录</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/home/home",
+    "pages/mood/record",
+    "pages/community/index",
+    "pages/community/post",
+    "pages/consult/index",
+    "pages/consult/booking/booking",
+    "pages/test/index",
+    "pages/test/detail/detail",
+    "pages/test/result/result",
+    "pages/profile/index",
+    "pages/profile/edit",
+    "pages/profile/my-moods",
+    "pages/profile/my-tests",
+    "pages/profile/my-appointments"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F2F2F7",
+    "navigationBarTitleText": "亲听",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

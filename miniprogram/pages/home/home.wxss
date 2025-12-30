@@ -1,0 +1,107 @@
+/* pages/home/home.wxss */
+.card-content {
+  padding: 32rpx;
+}
+
+.mood-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.title-medium {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.status-tag {
+  font-size: 24rpx;
+  background: #E5E5EA;
+  color: var(--ios-blue);
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+}
+
+.tree-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30rpx 0;
+}
+
+.tree-placeholder {
+  width: 260rpx;
+  height: 260rpx;
+  background: linear-gradient(135deg, #E0F7FA 0%, #E8F5E9 100%);
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120rpx;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-small {
+  flex: 1;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  margin: 0; /* Override default margin */
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 0;
+  font-size: 32rpx;
+  color: #000;
+}
+
+.indicator-dot {
+  width: 20rpx;
+  height: 20rpx;
+  background-color: #34C759;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.tips-box {
+  background: rgba(255, 149, 0, 0.1);
+  padding: 24rpx;
+  border-radius: 20rpx;
+  border: 1px solid rgba(255, 149, 0, 0.1);
+}
+
+.tips-text {
+  font-size: 28rpx;
+  color: #FF9500;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.list-title {
+  margin: 40rpx 32rpx 16rpx;
+  font-size: 28rpx;
+  color: var(--ios-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cell-left {
+  display: flex;
+  align-items: center;
+}
+
+.cell-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+  width: 50rpx;
+  text-align: center;
+}

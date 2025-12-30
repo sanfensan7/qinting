@@ -1,0 +1,86 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <view class="title-sub">{{role === 'parent' ? '家长端' : '学生端'}}</view>
+    <view class="title-large">你好，{{role === 'parent' ? '家长' : '同学'}}</view>
+  </view>
+
+  <!-- 孩子端特有：情绪树展示 -->
+  <block wx:if="{{role === 'child'}}">
+    <view class="ios-card mood-card">
+      <view class="card-content">
+        <view class="mood-header">
+          <text class="title-medium">我的情绪树</text>
+          <text class="status-tag">成长中 🌱</text>
+        </view>
+        <view class="tree-container">
+          <view class="tree-placeholder">🌳</view>
+        </view>
+        <view class="action-row">
+          <button class="btn-ios btn-small" bindtap="onRecordMood">记录心情</button>
+          <button class="btn-ios btn-small secondary" bindtap="onTalkToPanda">找小熊猫聊聊</button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 家长端特有：孩子状态概览 -->
+  <block wx:if="{{role === 'parent'}}">
+    <view class="ios-card status-card">
+      <view class="card-content">
+        <view class="title-medium">孩子今日状态</view>
+        <view class="status-indicator">
+          <view class="indicator-dot"></view>
+          <text>心情平稳</text>
+        </view>
+        <view class="tips-box">
+          <text class="tips-text">💡 建议：今天孩子完成了一项小成就，记得鼓励一下哦！</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 功能列表 (iOS Grouped List Style) -->
+  <view class="list-title">功能服务</view>
+  <view class="ios-card">
+    <view class="ios-cell" bindtap="onTapCommunity">
+      <view class="cell-left">
+        <text class="cell-icon">🤝</text>
+        <text class="cell-title">帮搭社区</text>
+      </view>
+      <text class="cell-arrow">></text>
+    </view>
+    <view class="ios-cell" bindtap="onTapConsult">
+      <view class="cell-left">
+        <text class="cell-icon">🩺</text>
+        <text class="cell-title">问听咨询</text>
+      </view>
+      <text class="cell-arrow">></text>
+    </view>
+    <view class="ios-cell" bindtap="onTapTest">
+      <view class="cell-left">
+        <text class="cell-icon">📝</text>
+        <text class="cell-title">趣味测试</text>
+      </view>
+      <text class="cell-arrow">></text>
+    </view>
+  </view>
+
+  <view class="list-title">我的</view>
+  <view class="ios-card">
+    <view class="ios-cell" bindtap="onTapProfile">
+      <view class="cell-left">
+        <text class="cell-icon">👤</text>
+        <text class="cell-title">个人中心</text>
+      </view>
+      <text class="cell-arrow">></text>
+    </view>
+    <view class="ios-cell" bindtap="onLogout">
+      <view class="cell-left">
+        <text class="cell-icon" style="color: var(--ios-red);">🚪</text>
+        <text class="cell-title" style="color: var(--ios-red);">退出登录</text>
+      </view>
+    </view>
+  </view>
+
+</view>

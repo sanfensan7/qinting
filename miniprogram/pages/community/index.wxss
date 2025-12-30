@@ -1,0 +1,168 @@
+/* pages/community/index.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.tab-bar-container {
+  padding: 0 32rpx 20rpx;
+  background-color: var(--ios-background);
+}
+
+.ios-segmented-control {
+  display: flex;
+  background-color: #E5E5EA;
+  border-radius: 16rpx;
+  padding: 4rpx;
+}
+
+.segment-item {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 0;
+  font-size: 28rpx;
+  color: #000;
+  border-radius: 14rpx;
+  font-weight: 500;
+}
+
+.segment-item.active {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-weight: 600;
+}
+
+.post-list {
+  flex: 1;
+  height: 0;
+}
+
+.card-content {
+  padding: 32rpx;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-placeholder {
+  width: 80rpx;
+  height: 80rpx;
+  background: #E5E5EA;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: var(--ios-gray);
+  margin-right: 20rpx;
+  font-weight: 600;
+}
+
+.author-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.post-time {
+  font-size: 24rpx;
+  color: var(--ios-gray);
+}
+
+.role-tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-weight: 500;
+}
+
+.tag-parent {
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--ios-blue);
+}
+
+.tag-child {
+  background: rgba(52, 199, 89, 0.1);
+  color: #34C759;
+}
+
+.post-content {
+  font-size: 32rpx;
+  color: #000;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.tag {
+  font-size: 26rpx;
+  color: var(--ios-blue);
+  margin-right: 16rpx;
+}
+
+.post-footer {
+  display: flex;
+  border-top: 1px solid #E5E5EA;
+  padding-top: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  margin-right: 40rpx;
+  font-size: 28rpx;
+  color: var(--ios-gray);
+}
+
+.icon {
+  margin-right: 10rpx;
+  font-size: 32rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--ios-gray);
+  font-size: 30rpx;
+}
+
+.fab-btn {
+  position: fixed;
+  bottom: 60rpx;
+  right: 40rpx;
+  width: 110rpx;
+  height: 110rpx;
+  background: var(--ios-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+  z-index: 100;
+}
+
+.fab-icon {
+  color: #fff;
+  font-size: 50rpx;
+  font-weight: 300;
+}

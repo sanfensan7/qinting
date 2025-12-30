@@ -1,0 +1,89 @@
+/* pages/test/detail/detail.wxss */
+.progress-area {
+  padding: 20rpx 32rpx;
+}
+
+.progress-text {
+  font-size: 28rpx;
+  color: var(--ios-gray);
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.progress-bar-bg {
+  height: 8rpx;
+  background: #E5E5EA;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ios-blue);
+  transition: width 0.3s ease;
+}
+
+.question-card {
+  margin: 32rpx;
+  padding: 40rpx;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 60rpx;
+  line-height: 1.4;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.option-item {
+  padding: 32rpx;
+  background: #F2F2F7;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+  border: 2rpx solid transparent;
+}
+
+.option-item.selected {
+  background: rgba(0, 122, 255, 0.1);
+  border-color: var(--ios-blue);
+  color: var(--ios-blue);
+  font-weight: 500;
+}
+
+.check-mark {
+  font-weight: bold;
+}
+
+.action-area {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.ios-btn-primary.disabled {
+  opacity: 0.5;
+  background: var(--ios-gray);
+}
+
+.prev-btn {
+  text-align: center;
+  color: var(--ios-gray);
+  font-size: 30rpx;
+  padding: 20rpx;
+}

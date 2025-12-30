@@ -1,0 +1,37 @@
+/* pages/profile/my-moods.wxss */
+.list-container {
+  padding-bottom: 40rpx;
+}
+
+.card-content {
+  padding: 32rpx;
+}
+
+.mood-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.mood-icon {
+  font-size: 48rpx;
+}
+
+.mood-time {
+  font-size: 26rpx;
+  color: var(--ios-gray);
+}
+
+.mood-content {
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--ios-gray);
+  font-size: 30rpx;
+}

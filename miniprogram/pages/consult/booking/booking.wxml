@@ -1,0 +1,61 @@
+<!--pages/consult/booking/booking.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 取消
+    </navigator>
+    <view class="title-large">选择时间</view>
+  </view>
+
+  <view class="counselor-info ios-card">
+    <view class="info-row">
+      <view class="avatar placeholder-avatar">{{counselor.name[0]}}</view>
+      <view class="info-text">
+        <view class="name">{{counselor.name}}</view>
+        <view class="title">{{counselor.title}}</view>
+        <view class="price">¥{{counselor.price}}/次</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">选择日期</view>
+  <scroll-view scroll-x class="date-scroll" enable-flex>
+    <block wx:for="{{dates}}" wx:key="date">
+      <view 
+        class="date-item {{selectedDateIndex === index ? 'selected' : ''}}" 
+        bindtap="selectDate" 
+        data-index="{{index}}"
+      >
+        <view class="week">{{item.week}}</view>
+        <view class="day">{{item.day}}</view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="section-title">选择时间段</view>
+  <view class="time-grid">
+    <block wx:for="{{timeSlots}}" wx:key="time">
+      <view 
+        class="time-item {{selectedTime === item.time ? 'selected' : ''}} {{!item.available ? 'disabled' : ''}}"
+        bindtap="selectTime"
+        data-time="{{item.time}}"
+        data-available="{{item.available}}"
+      >
+        {{item.time}}
+      </view>
+    </block>
+  </view>
+
+  <view class="bottom-action">
+    <view class="total-price">
+      总计: <text class="price-num">¥{{counselor.price}}</text>
+    </view>
+    <button 
+      class="ios-btn-primary {{!selectedTime ? 'disabled' : ''}}" 
+      bindtap="confirmBooking"
+      disabled="{{!selectedTime}}"
+    >
+      立即预约
+    </button>
+  </view>
+</view>

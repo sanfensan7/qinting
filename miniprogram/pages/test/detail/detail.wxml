@@ -1,0 +1,44 @@
+<!--pages/test/detail/detail.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 放弃
+    </navigator>
+    <view class="title-large">正在测评</view>
+  </view>
+
+  <view class="progress-area">
+    <view class="progress-text">进度 {{currentIndex + 1}}/{{questions.length}}</view>
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width: {{(currentIndex + 1) / questions.length * 100}}%"></view>
+    </view>
+  </view>
+
+  <view class="question-card ios-card">
+    <view class="question-title">{{questions[currentIndex].title}}</view>
+    
+    <view class="options-list">
+      <block wx:for="{{questions[currentIndex].options}}" wx:key="value">
+        <view 
+          class="option-item {{answers[currentIndex] === item.value ? 'selected' : ''}}" 
+          bindtap="selectOption" 
+          data-value="{{item.value}}"
+        >
+          <text class="option-text">{{item.label}}</text>
+          <text class="check-mark" wx:if="{{answers[currentIndex] === item.value}}">✓</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="action-area">
+    <button 
+      class="ios-btn-primary {{answers[currentIndex] == null ? 'disabled' : ''}}" 
+      bindtap="onNext"
+      disabled="{{answers[currentIndex] == null}}"
+    >
+      {{currentIndex === questions.length - 1 ? '提交查看结果' : '下一题'}}
+    </button>
+    <view class="prev-btn" bindtap="onPrev" wx:if="{{currentIndex > 0}}">上一题</view>
+  </view>
+</view>

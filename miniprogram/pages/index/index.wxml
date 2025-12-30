@@ -1,0 +1,32 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="content-wrapper">
+    <view class="main-content">
+      <view class="header">
+        <view class="logo-area">
+          <view class="logo-placeholder">❤️</view>
+        </view>
+        <view class="title-large">亲听</view>
+        <view class="subtitle">连接心与心的桥梁</view>
+      </view>
+
+      <view class="ios-card login-card">
+        <view class="card-header">
+          <text class="title-sub" style="text-align: center; display: block; margin-bottom: 30rpx;">请选择您的身份</text>
+        </view>
+        
+        <button class="btn-ios role-btn parent-btn" bindtap="onSelectParent">
+          <text class="icon">👨‍👩‍👧‍👦</text> 我是家长
+        </button>
+        
+        <button class="btn-ios role-btn child-btn" bindtap="onSelectChild">
+          <text class="icon">🌱</text> 我是孩子
+        </button>
+      </view>
+    </view>
+
+    <view class="footer">
+      <text class="footer-text">开启家庭心理健康之旅</text>
+    </view>
+  </view>
+</view>

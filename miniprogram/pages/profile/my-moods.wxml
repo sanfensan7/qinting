@@ -1,0 +1,29 @@
+<!--pages/profile/my-moods.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <view style="height: 88rpx; display: flex; align-items: center;">
+      <navigator open-type="navigateBack" class="nav-back-btn" style="margin-bottom: 0;">
+        <text class="back-arrow">‹</text> 返回
+      </navigator>
+    </view>
+    <view class="title-large">心情日记</view>
+  </view>
+
+  <scroll-view scroll-y class="list-container">
+    <block wx:for="{{moods}}" wx:key="id">
+      <view class="ios-card mood-item">
+        <view class="card-content">
+          <view class="mood-header">
+            <view class="mood-icon">{{item.moodIcon}}</view>
+            <view class="mood-time">{{item.timeDisplay}}</view>
+          </view>
+          <view class="mood-content">{{item.content}}</view>
+        </view>
+      </view>
+    </block>
+    
+    <view class="empty-tip" wx:if="{{moods.length === 0}}">
+      <text>还没有记录心情哦~</text>
+    </view>
+  </scroll-view>
+</view>

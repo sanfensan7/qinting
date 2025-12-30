@@ -1,0 +1,35 @@
+<!--pages/profile/edit.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <view style="height: 88rpx; display: flex; align-items: center;">
+      <navigator open-type="navigateBack" class="nav-back-btn" style="margin-bottom: 0;">
+        <text class="back-arrow">‹</text> 取消
+      </navigator>
+    </view>
+    <view class="title-large">编辑资料</view>
+  </view>
+
+  <view class="ios-card form-card">
+    <view class="card-content">
+      <view class="section-title">昵称</view>
+      <input 
+        class="ios-input" 
+        value="{{name}}" 
+        bindinput="onInputName" 
+        placeholder="请输入昵称"
+      />
+
+      <view class="section-title" style="margin-top: 40rpx;">身份</view>
+      <view class="role-selector">
+        <view class="role-item {{role === 'parent' ? 'active' : ''}}" bindtap="selectRole" data-role="parent">
+          <text>家长</text>
+        </view>
+        <view class="role-item {{role === 'child' ? 'active' : ''}}" bindtap="selectRole" data-role="child">
+          <text>学生</text>
+        </view>
+      </view>
+
+      <button class="btn-ios submit-btn" bindtap="saveProfile">保存</button>
+    </view>
+  </view>
+</view>

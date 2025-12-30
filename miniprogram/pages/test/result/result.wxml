@@ -1,0 +1,30 @@
+<!--pages/test/result/result.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 返回
+    </navigator>
+    <view class="title-large">测评报告</view>
+  </view>
+
+  <view class="result-card ios-card">
+    <view class="score-area">
+      <view class="score-circle">
+        <text class="score-num">{{score}}</text>
+        <text class="score-label">分</text>
+      </view>
+    </view>
+    
+    <view class="test-title">{{title}}</view>
+    
+    <view class="result-content">
+      <view class="result-label">测评结论：</view>
+      <view class="result-text">{{result}}</view>
+    </view>
+  </view>
+
+  <view class="action-area">
+    <button class="ios-btn-primary" bindtap="onBackToHome">返回首页</button>
+    <button class="ios-btn-secondary" bindtap="onBackToList">查看更多测试</button>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+/* pages/test/index.wxss */
+.test-list {
+  padding-bottom: 40rpx;
+}
+
+.card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+}
+
+.test-main {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.test-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 12rpx;
+}
+
+.test-desc {
+  font-size: 28rpx;
+  color: var(--ios-gray);
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+}
+
+.test-meta {
+  display: flex;
+  align-items: center;
+}
+
+.count {
+  font-size: 24rpx;
+  color: var(--ios-gray);
+  margin-right: 20rpx;
+}
+
+.price-tag {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 149, 0, 0.1);
+  color: var(--ios-orange);
+  font-weight: 500;
+}
+
+.price-tag.free {
+  background: rgba(52, 199, 89, 0.1);
+  color: #34C759;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #C7C7CC;
+  font-weight: 600;
+}

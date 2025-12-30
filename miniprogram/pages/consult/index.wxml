@@ -1,0 +1,36 @@
+<!--pages/consult/index.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 返回
+    </navigator>
+    <view class="title-large">问听咨询</view>
+    <view class="title-sub">专业倾听，温暖陪伴</view>
+  </view>
+
+  <view class="consult-list">
+    <block wx:for="{{counselors}}" wx:key="id">
+      <view class="ios-card counselor-card">
+        <view class="card-content">
+          <view class="card-main">
+            <view class="avatar placeholder-avatar">{{item.name[0]}}</view>
+            <view class="info">
+              <view class="name-row">
+                <text class="name">{{item.name}}</text>
+                <text class="title">{{item.title}}</text>
+              </view>
+              <view class="tags">
+                <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+              </view>
+              <view class="desc">{{item.desc}}</view>
+            </view>
+          </view>
+          <view class="bottom-row">
+            <text class="price">¥{{item.price}}/次</text>
+            <button class="btn-ios btn-mini" bindtap="onBook" data-id="{{item.id}}">预约</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

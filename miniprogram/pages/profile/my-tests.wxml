@@ -1,0 +1,30 @@
+<!--pages/profile/my-tests.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <view style="height: 88rpx; display: flex; align-items: center;">
+      <navigator open-type="navigateBack" class="nav-back-btn" style="margin-bottom: 0;">
+        <text class="back-arrow">‹</text> 返回
+      </navigator>
+    </view>
+    <view class="title-large">测评报告</view>
+  </view>
+
+  <scroll-view scroll-y class="list-container">
+    <block wx:for="{{reports}}" wx:key="id">
+      <view class="ios-card report-item">
+        <view class="card-content">
+          <view class="report-header">
+            <text class="report-title">{{item.title}}</text>
+            <text class="report-score">{{item.score}}分</text>
+          </view>
+          <view class="report-result">结果：{{item.result}}</view>
+          <view class="report-time">{{item.timeDisplay}}</view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-tip" wx:if="{{reports.length === 0}}">
+      <text>还没有测评记录哦~</text>
+    </view>
+  </scroll-view>
+</view>

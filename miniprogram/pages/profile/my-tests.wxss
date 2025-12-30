@@ -1,0 +1,45 @@
+/* pages/profile/my-tests.wxss */
+.list-container {
+  padding-bottom: 40rpx;
+}
+
+.card-content {
+  padding: 32rpx;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.report-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.report-score {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--ios-blue);
+}
+
+.report-result {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.report-time {
+  font-size: 26rpx;
+  color: var(--ios-gray);
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--ios-gray);
+  font-size: 30rpx;
+}
