@@ -20,7 +20,7 @@
 
   <scroll-view scroll-y class="post-list">
     <block wx:for="{{posts}}" wx:key="id">
-      <view class="ios-card post-card">
+      <view class="ios-card post-card" bindtap="onOpenDetail" data-id="{{item.id}}">
         <view class="card-content">
           <view class="post-header">
             <view class="author-info">
@@ -42,8 +42,8 @@
           </view>
 
           <view class="post-footer">
-            <view class="action-item">
-              <text class="icon">❤️</text> {{item.likes}}
+            <view class="action-item" catchtap="onToggleLike" data-id="{{item.id}}">
+              <text class="icon">{{item.isLiked ? '❤️' : '🤍'}}</text> {{item.likes}}
             </view>
             <view class="action-item">
               <text class="icon">💬</text> {{item.comments}}

@@ -1,0 +1,84 @@
+<!--pages/community/detail/detail.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 返回
+    </navigator>
+    <view class="title-large">帖子详情</view>
+  </view>
+
+  <view class="ios-card post-card" wx:if="{{post}}" bindlongpress="onLongPressPost">
+    <view class="card-content">
+      <view class="post-header">
+        <view class="author-info">
+          <view class="avatar-placeholder">{{post.authorName[0]}}</view>
+          <view class="author-meta">
+            <text class="author-name">{{post.authorName}}</text>
+            <text class="post-time">{{post.timeDisplay}}</text>
+          </view>
+        </view>
+        <view class="role-tag {{post.role === 'parent' ? 'tag-parent' : 'tag-child'}}">
+          {{post.role === 'parent' ? '家长' : '同学'}}
+        </view>
+      </view>
+
+      <view class="post-content">{{post.content}}</view>
+
+      <view class="post-tags" wx:if="{{post.tags && post.tags.length > 0}}">
+        <text class="tag" wx:for="{{post.tags}}" wx:key="*this" wx:for-item="tag">#{{tag}}</text>
+      </view>
+
+      <view class="post-footer">
+        <view class="action-item" bindtap="onToggleLike">
+          <text class="icon">{{post.isLiked ? '❤️' : '🤍'}}</text> {{post.likes}}
+        </view>
+        <view class="action-item">
+          <text class="icon">💬</text> {{post.comments}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="comment-title">评论</view>
+
+  <scroll-view scroll-y class="comment-list">
+    <block wx:for="{{comments}}" wx:key="id">
+      <view class="ios-card comment-card" bindlongpress="onLongPressComment" data-id="{{item.id}}" data-authorid="{{item.authorId}}">
+        <view class="card-content">
+          <view class="comment-header">
+            <view class="comment-author">
+              <view class="comment-avatar">{{item.authorName[0]}}</view>
+              <view class="comment-meta">
+                <text class="comment-name">{{item.authorName}}</text>
+                <text class="comment-time">{{item.timeDisplay}}</text>
+              </view>
+            </view>
+            <view class="role-tag {{item.role === 'parent' ? 'tag-parent' : 'tag-child'}}">
+              {{item.role === 'parent' ? '家长' : '同学'}}
+            </view>
+          </view>
+          <view class="comment-content">{{item.content}}</view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-tip" wx:if="{{comments.length === 0}}">
+      <text>还没有评论，来当第一个吧~</text>
+    </view>
+
+    <view style="height: 220rpx;"></view>
+  </scroll-view>
+
+  <view class="comment-input-bar">
+    <textarea
+      class="comment-input"
+      placeholder="写下你的评论..."
+      placeholder-style="color: #C7C7CC;"
+      value="{{commentContent}}"
+      bindinput="onInputComment"
+      maxlength="200"
+      auto-height
+    ></textarea>
+    <button class="send-btn" bindtap="onSubmitComment" disabled="{{!commentContent}}">发送</button>
+  </view>
+</view>

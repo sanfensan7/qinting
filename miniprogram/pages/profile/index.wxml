@@ -8,7 +8,7 @@
     </view>
   </view>
   
-  <view class="profile-header">
+  <view class="profile-header" wx:if="{{userInfo}}">
     <navigator url="/pages/profile/edit" class="user-info-link" hover-class="none">
       <view class="avatar-area">
         <view class="avatar">{{userInfo.name[0]}}</view>
@@ -23,6 +23,21 @@
     </navigator>
   </view>
 
+  <view class="profile-header" wx:else>
+    <navigator url="/pages/index/index" class="user-info-link" hover-class="none">
+      <view class="avatar-area">
+        <view class="avatar">?</view>
+      </view>
+      <view class="user-info">
+        <view class="username-row">
+          <view class="username">未登录</view>
+          <view class="edit-icon">›</view>
+        </view>
+        <view class="role-badge">去登录</view>
+      </view>
+    </navigator>
+  </view>
+
   <view class="stats-row">
     <view class="stat-item">
       <view class="stat-num">{{moodCount}}</view>
@@ -33,7 +48,7 @@
       <view class="stat-label">社区帖子</view>
     </view>
     <view class="stat-item">
-      <view class="stat-num">0</view>
+      <view class="stat-num">{{appointmentCount}}</view>
       <view class="stat-label">咨询次数</view>
     </view>
   </view>

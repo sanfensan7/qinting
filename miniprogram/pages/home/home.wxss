@@ -32,6 +32,21 @@
   margin: 30rpx 0;
 }
 
+.tree-tip {
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--ios-gray);
+  margin-bottom: 24rpx;
+}
+
+.tree-link {
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--ios-blue);
+  margin-bottom: 24rpx;
+  font-weight: 600;
+}
+
 .tree-placeholder {
   width: 260rpx;
   height: 260rpx;

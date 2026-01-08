@@ -6,21 +6,25 @@ Page({
   data: {
     userInfo: null,
     moodCount: 0,
-    postCount: 0
+    postCount: 0,
+    appointmentCount: 0
   },
 
   onShow() {
     const userInfo = Storage.getUserInfo();
     const moodLogs = Storage.getMoodLogs();
     const posts = Storage.getPosts();
+    const appointments = Storage.getAppointments();
     
-    // Filter posts by current user (mock logic)
-    const myPosts = posts.filter(p => p.authorName === userInfo.name);
+    const myPosts = userInfo
+      ? posts.filter(p => (p.authorId && userInfo.id) ? (p.authorId === userInfo.id) : (p.authorName === userInfo.name))
+      : [];
 
     this.setData({
       userInfo,
       moodCount: moodLogs.length,
-      postCount: myPosts.length
+      postCount: myPosts.length,
+      appointmentCount: appointments.length
     });
   },
 

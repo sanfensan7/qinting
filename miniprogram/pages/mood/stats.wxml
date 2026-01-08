@@ -1,0 +1,62 @@
+<!--pages/mood/stats.wxml-->
+<view class="container">
+  <view class="ios-nav-header">
+    <navigator open-type="navigateBack" class="nav-back-btn">
+      <text class="back-arrow">‹</text> 返回
+    </navigator>
+    <view class="title-large">情绪统计</view>
+    <view class="title-sub">近 {{days}} 天概览</view>
+  </view>
+
+  <view class="ios-card">
+    <view class="card-content">
+      <view class="stat-grid">
+        <view class="stat-box happy">
+          <view class="num">{{counts.happy}}</view>
+          <view class="label">😄 开心</view>
+        </view>
+        <view class="stat-box normal">
+          <view class="num">{{counts.normal}}</view>
+          <view class="label">😐 一般</view>
+        </view>
+        <view class="stat-box unhappy">
+          <view class="num">{{counts.unhappy}}</view>
+          <view class="label">😔 不开心</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="ios-card">
+    <view class="card-content">
+      <view class="trend-title">趋势解读</view>
+      <view class="trend-text">{{trendText}}</view>
+    </view>
+  </view>
+
+  <view class="list-title">最近记录</view>
+  <scroll-view scroll-y class="log-list">
+    <block wx:for="{{logs}}" wx:key="id">
+      <view class="ios-card">
+        <view class="card-content log-item">
+          <view class="log-left">
+            <view class="mood-icon">{{item.moodIcon}}</view>
+          </view>
+          <view class="log-main">
+            <view class="log-top">
+              <view class="mood-label">{{item.moodLabel}}</view>
+              <view class="log-time">{{item.timeDisplay}}</view>
+            </view>
+            <view class="log-content">{{item.content}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-tip" wx:if="{{logs.length === 0}}">
+      <text>近7天还没有记录哦~</text>
+    </view>
+
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+</view>

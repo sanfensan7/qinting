@@ -1,0 +1,105 @@
+/* pages/mood/stats.wxss */
+.card-content {
+  padding: 32rpx;
+}
+
+.stat-grid {
+  display: flex;
+  gap: 20rpx;
+}
+
+.stat-box {
+  flex: 1;
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  background: #F2F2F7;
+}
+
+.stat-box .num {
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 8rpx;
+}
+
+.stat-box .label {
+  font-size: 26rpx;
+  color: var(--ios-gray);
+}
+
+.trend-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 16rpx;
+}
+
+.trend-text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.7;
+}
+
+.list-title {
+  margin: 40rpx 32rpx 16rpx;
+  font-size: 28rpx;
+  color: var(--ios-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.log-list {
+  padding-bottom: 40rpx;
+}
+
+.log-item {
+  display: flex;
+  gap: 20rpx;
+}
+
+.mood-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  background: #F2F2F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.log-main {
+  flex: 1;
+}
+
+.log-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+}
+
+.mood-label {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.log-time {
+  font-size: 24rpx;
+  color: var(--ios-gray);
+}
+
+.log-content {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 80rpx 0;
+  color: var(--ios-gray);
+  font-size: 30rpx;
+}

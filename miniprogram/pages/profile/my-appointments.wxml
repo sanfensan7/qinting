@@ -15,8 +15,8 @@
         <view class="card-content">
           <view class="appt-header">
             <text class="doctor-name">{{item.doctorName}}</text>
-            <text class="appt-status {{item.status === 'upcoming' ? 'status-blue' : 'status-gray'}}">
-              {{item.status === 'upcoming' ? '待咨询' : '已完成'}}
+            <text class="appt-status {{item.statusClass}}">
+              {{item.statusDisplay}}
             </text>
           </view>
           <view class="appt-info">

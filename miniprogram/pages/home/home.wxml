@@ -11,11 +11,14 @@
       <view class="card-content">
         <view class="mood-header">
           <text class="title-medium">我的情绪树</text>
-          <text class="status-tag">成长中 🌱</text>
+          <text class="status-tag">{{treeStatus}} · {{trendTag}}</text>
         </view>
         <view class="tree-container">
-          <view class="tree-placeholder">🌳</view>
+          <view class="tree-placeholder">{{treeEmoji}}</view>
         </view>
+
+        <view class="tree-tip">已记录 {{moodCount}} 次心情</view>
+        <view class="tree-link" bindtap="onViewMoodStats">查看情绪统计</view>
         <view class="action-row">
           <button class="btn-ios btn-small" bindtap="onRecordMood">记录心情</button>
           <button class="btn-ios btn-small secondary" bindtap="onTalkToPanda">找小熊猫聊聊</button>

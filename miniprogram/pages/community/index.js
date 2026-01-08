@@ -16,24 +16,23 @@ Page({
     this.setData({
       currentTab: tab
     });
-    // In a real app, you might filter posts by type here
-    // For now, we just reload the same mock posts
     this.loadPosts();
   },
 
   loadPosts() {
-    const allPosts = Storage.getPosts();
-    // Simple formatting for time
-    const formattedPosts = allPosts.map(post => {
-      return {
-        ...post,
-        timeDisplay: this.formatTime(post.createTime)
-      };
-    });
+    const userInfo = Storage.getUserInfo();
+    const userId = (userInfo && userInfo.id) ? userInfo.id : 'anonymous';
 
-    this.setData({
-      posts: formattedPosts
-    });
+    const allPosts = Storage.getPosts();
+    const filtered = allPosts.filter(p => (p.type || 'help') === this.data.currentTab);
+    const formattedPosts = filtered.map(post => ({
+      ...post,
+      isLiked: Array.isArray(post.likedBy) && post.likedBy.includes(userId),
+      comments: Storage.getCommentCountByPostId(post.id),
+      timeDisplay: this.formatTime(post.createTime)
+    }));
+
+    this.setData({ posts: formattedPosts });
   },
 
   formatTime(isoString) {
@@ -59,5 +58,21 @@ Page({
     });
   },
 
-  // createNewPost removed as it is now handled in post.js
+  onOpenDetail(e) {
+    const id = e.currentTarget.dataset.id;
+    if (!id) return;
+    wx.navigateTo({
+      url: `/pages/community/detail/detail?id=${id}`
+    });
+  },
+
+  onToggleLike(e) {
+    const id = e.currentTarget.dataset.id;
+    if (!id) return;
+
+    const userInfo = Storage.getUserInfo();
+    const userId = (userInfo && userInfo.id) ? userInfo.id : 'anonymous';
+    Storage.togglePostLike(id, userId);
+    this.loadPosts();
+  }
 })
